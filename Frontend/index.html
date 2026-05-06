@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevDesign</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Meio-->
+    <div id="meio">
+
+        <!-- Esquerda -->
+         <div id="esquerda">
+            
+              <!-- Esquerda Cima-->
+            <div id="Ecima">
+
+              <div id="logo">
+                <img id="logoImg" src="img/DevDesign.png" alt="">
+              </div>
+
+                <div id="EcomTitulo">
+                    <h1 id="EcoTitulo">DevDesign</h1>
+                </div>
+
+            <div id="Atvd">
+                <div class="item-atvd">
+                    <h1 id="NumA">5</h1>
+                    <p id="FraA">Salvos</p>
+                </div>
+
+                <div class="item-atvd">
+                    <h1 id="NumKg">1.62</h1>
+                    <p id="FraKg">ainda nao sei</p>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- Esquerda Baixo-->
+
+            <div id="Ebaixo">
+
+                <div id="btAtividade">
+                   <button id="btnatvd">Atividade</button>
+                </div>
+
+            </div>
+
+
+            <!-- Esquerda mais Baixo -->
+
+            <div id="EMbaixo">
+
+            <div id="EcoBaixo">
+                <h1 id="EcoMbaixo">DevDesign</h1>
+             </div>
+
+             <!-- Ícones -->
+                 <div id="icons">
+
+                        <div class="icones">
+                            <img src="icon/instagram.svg" alt="" style="width: 50%; height: 40%;">
+                            <label class="txtIcons">instagram</label>
+                        </div>
+
+                        <div class="icones">
+                            <img src="icon/twitter.svg" alt="" style="width: 50%; height: 40%;">
+                            <label class="txtIcons">twitter</label>
+                        </div>
+
+                        <div class="icones">
+                            <img src="icon/tiktok.svg" alt="" style="width: 50%; height: 40%;">
+                            <label class="txtIcons">tiktok</label>
+                        </div>
+                
+                 </div>
+
+                   <!-- Footer -->
+
+                    <div id="footer">
+                        <p id="Tfooter">Copyright-2026</p>
+                    </div>
+
+            </div>
+
+         </div>
+
+
+        <!-- Direita -->
+        <div id="direita">
+
+            <div id="login">
+
+                <div id="Dcima">
+                    <div id="Dlogin">
+                           <!--Janela login-->
+             <button id="btnLogin" onclick="abrirModal()">Login</button>
+
+                    <div id="modalLogin" class="fundo-modal">
+                    <div class="janela-login">
+                        <span class="fechar" onclick="fecharModal()">&times;</span>
+                        <h2>Login</h2>
+                        <form>
+                        <label>Email</label>
+                        <input type="email" name="email">
+                        
+                        <label>Senha</label>
+                        <input type="password" name="senha">
+                        
+                        <div class="botoes">
+                            <button type="submit" class="btn-entrar">Login</button>
+                            <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+                        </div>
+                        </form>
+                    </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div id="Dbaixo">
+
+                    <div class="tipos">cores</div>
+                    <div  class="tipos">inspirações</div>
+                    <div  class="tipos">projetos</div>
+
+                </div>
+           </div> 
+
+           <!-- Containers -->
+             <div id="Dmeio">
+                <!-- Container 1 -->
+                        <div class="card-container">
+                            <div class="cardD">
+                                <div class="userS">
+                                    <div class="image">
+                                        <img class="coresD" src="img/azul.jpg" alt="">
+                                    </div>
+                                         <div class="user-name">Cor azul</div>
+                                </div>
+                                    <div class="tipo-central">Tipo</div>
+                                        <div class="timestamp">00:00 - 00/00/00</div>
+                            </div>
+
+                            <div class="card-footer-inner">
+                                <div class="info-group">
+                                    <div class="info-item"><span>Nome</span>Azul royal </div>
+                                    <div class="info-item"><span>Código hexadecimal</span>#2a388f</div>
+                                    <div class="info-item"><span>RGB</span>(42, 56, 143)</div>
+                                </div>
+                                <div class="stats-group">
+
+                                    <div class="stat-item">
+                                        <img  class="iconsInt" src="icon/coracao.svg" alt="">
+                                        <p>10</p>
+                                    </div>
+
+                                    <div class="stat-item">
+                                        <img class="iconsInt" src="icon/comentario.svg" alt="">
+                                        <p>2</p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Container 2 -->
+                           <div class="card-container">
+                            <div class="cardD">
+                                <div class="userS">
+                                    <div class="image">
+                                        <img class="coresD" src="img/Magenta.jpg" alt="">
+                                    </div>
+                                         <div class="user-name">Cor magenta</div>
+                                </div>
+                                    <div class="tipo-central">Tipo</div>
+                                        <div class="timestamp">00:00 - 00/00/00</div>
+                            </div>
+
+                            <div class="card-footer-inner">
+                                <div class="info-group">
+                                    <div class="info-item"><span>Nome</span>Magenta</div>
+                                    <div class="info-item"><span>Código hexadecimal</span>#BE3455</div>
+                                    <div class="info-item"><span>RGB</span>(190, 52, 85)</div>
+                                </div>
+                                <div class="stats-group">
+
+                                    <div class="stat-item">
+                                        <img  class="iconsInt" src="icon/coracao.svg" alt="">
+                                        <p>20</p>
+                                    </div>
+
+                                    <div class="stat-item">
+                                        <img class="iconsInt" src="icon/comentario.svg" alt="">
+                                        <p>5</p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Container 3 -->
+                           <div class="card-container">
+                            <div class="cardD">
+                                <div class="userS">
+                                    <div class="image">
+                                        <img class="coresD" src="img/Verde.webp" alt="">
+                                    </div>
+                                         <div class="user-name">Cor verde</div>
+                                </div>
+                                    <div class="tipo-central">Tipo</div>
+                                        <div class="timestamp">00:00 - 00/00/00</div>
+                            </div>
+
+                            <div class="card-footer-inner">
+                                <div class="info-group">
+                                    <div class="info-item"><span>Nome</span>Verde esmeralda</div>
+                                    <div class="info-item"><span>Código hexadecimal</span>#004635</div>
+                                    <div class="info-item"><span>RGB</span>(0, 70, 53)</div>
+                                </div>
+                                <div class="stats-group">
+
+                                    <div class="stat-item">
+                                        <img  class="iconsInt" src="icon/coracao.svg" alt="">
+                                        <p>50</p>
+                                    </div>
+
+                                    <div class="stat-item">
+                                        <img class="iconsInt" src="icon/comentario.svg" alt="">
+                                        <p>7</p>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+             </div>   
+
+             <!-- Paginação-->
+
+             <div id="pag">
+               <nav class="paginacao">
+                    <ul>
+                        <li><a href="#" class="prev">&laquo; Anterior</a></li>
+                         <li><a href="#" class="active">1</a></li>
+                        <li><a href="#">2</a></li>
+                        <li><a href="#">3</a></li>
+                        <li><a href="#" class="next">Próximo &raquo;</a></li>
+                </ul>
+                </nav>
+             </div>
+                        
+                </div>
+        </div>
+
+    </div>
+<script src="script.js"></script> 
+</body>
+</html>
