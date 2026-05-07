@@ -44,7 +44,29 @@
             <div id="Ebaixo">
 
                 <div id="btAtividade">
-                   <button id="btnatvd">Atividade</button>
+                   <button id="btnatvd">Criar</button>
+
+                <div id="modalCriar" class="fundo-modal">
+                    <div class="janela-login"> <span class="fechar" onclick="fecharModalCriar()">&times;</span>
+                        <h2>Cadastrar Nova Cor</h2>
+                        <form id="formCriarCor">
+                            <label>Nome da Cor</label>
+                            <input type="text" id="nomeCor" placeholder="Ex: Azul Royal" required>
+                            
+                            <label>Código Hexadecimal</label>
+                            <input type="text" id="hexCor" placeholder="Ex: #2a388f" required>
+
+                            <label>RGB</label>
+                            <input type="text" id="rgbCor" placeholder="Ex: (42, 56, 143)" required>
+                            
+                            <div class="botoes">
+                                <button type="submit" class="btn-entrar">Salvar</button>
+                                <button type="button" class="btn-cancelar" onclick="fecharModalCriar()">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+            </div>
+
                 </div>
 
             </div>
@@ -199,42 +221,6 @@
                                 </div>
                             </div>
                         </div>
-
-                         <!-- Container 3 -->
-                           <div class="card-container">
-                            <div class="cardD">
-                                <div class="userS">
-                                    <div class="image">
-                                        <img class="coresD" src="img/Verde.webp" alt="">
-                                    </div>
-                                         <div class="user-name">Cor verde</div>
-                                </div>
-                                    <div class="tipo-central">Tipo</div>
-                                        <div class="timestamp">00:00 - 00/00/00</div>
-                            </div>
-
-                            <div class="card-footer-inner">
-                                <div class="info-group">
-                                    <div class="info-item"><span>Nome</span>Verde esmeralda</div>
-                                    <div class="info-item"><span>Código hexadecimal</span>#004635</div>
-                                    <div class="info-item"><span>RGB</span>(0, 70, 53)</div>
-                                </div>
-                                <div class="stats-group">
-
-                                    <div class="stat-item">
-                                        <img  class="iconsInt" src="icon/coracao.svg" alt="">
-                                        <p>50</p>
-                                    </div>
-
-                                    <div class="stat-item">
-                                        <img class="iconsInt" src="icon/comentario.svg" alt="">
-                                        <p>7</p>
-                                    </div>
-                                    
-                                </div>
-                            </div>
-                        </div>
-
              </div>   
 
              <!-- Paginação-->

@@ -7,17 +7,17 @@ function fecharModal() {
     document.getElementById("modalLogin").style.display = "none";
 }
 
-// 2. Função para sair (Logout) - Deve ficar fora de tudo para ser acessível
+// 2. Função para sair 
 function logout() {
     localStorage.removeItem('usuarioLogado');
     window.location.reload();
 }
 
-// 3. Função para atualizar a cara do site com os dados do usuário
+// 3. Função para atualizar o site com os dados do usuário
 function atualizarInterface(user) {
     if (!user) return;
     
-    // Atualiza os nomes nos IDs que você criou
+    // Atualiza os nomes nos IDs 
     document.getElementById('EcoTitulo').innerText = user.nome;
     document.getElementById('EcoMbaixo').innerText = user.nome;
     
@@ -33,30 +33,37 @@ function atualizarInterface(user) {
         fotoPerfil.style.borderRadius = "50%";
         fotoPerfil.style.objectFit = "cover";
     }
+// mostra o botão de criar atividade
+    const btnCriar = document.getElementById('btnatvd');
+    if (btnCriar) {
+        btnCriar.style.display = "block"; 
+        btnCriar.disabled = false;
+    }
 
     // Transforma o botão de "Login" em botão de "Sair"
     const btnLogin = document.getElementById('btnLogin');
     if (btnLogin) {
         btnLogin.innerText = "Sair";
-        btnLogin.onclick = logout; // Atribui a função de logout
-        btnLogin.style.backgroundColor = "#ff4d4d"; // Cor vermelha para destaque
+        btnLogin.onclick = logout; 
+        btnLogin.style.backgroundColor = "#ff4d4d"; 
     }
+    
 }
 
 // 4. Lógica principal ao carregar a página
 window.onload = () => {
     const formLogin = document.getElementById('formLogin');
 
-    // Tenta recuperar o usuário do localStorage (caso ele já tenha logado antes)
+    // Tenta recuperar o usuário do localStorage 
     const logado = localStorage.getItem('usuarioLogado');
     if (logado) {
         atualizarInterface(JSON.parse(logado));
     }
 
-    // Configura o envio do formulário de login
+    // Envio do formulário de login
     if (formLogin) {
         formLogin.addEventListener('submit', async (event) => {
-            event.preventDefault(); // Não deixa a página recarregar
+            event.preventDefault(); 
 
             const email = document.getElementById('loginEmail').value;
             const senha = document.getElementById('loginSenha').value;
@@ -71,7 +78,7 @@ window.onload = () => {
                 const data = await res.json();
 
                 if (res.ok) {
-                    // Salva os dados no navegador e atualiza a tela
+                    
                     localStorage.setItem('usuarioLogado', JSON.stringify(data.usuario));
                     atualizarInterface(data.usuario);
                     fecharModal();
@@ -86,3 +93,83 @@ window.onload = () => {
         });
     }
 };
+
+
+// criar card de atividade
+
+function abrirModalCriar() {
+    document.getElementById("modalCriar").style.display = "block";
+}
+
+function fecharModalCriar() {
+    document.getElementById("modalCriar").style.display = "none";
+}
+
+// botão "Criar" para abrir o modal
+const btnCriar = document.getElementById('btnatvd');
+if (btnCriar) {
+    btnCriar.onclick = abrirModalCriar;
+}
+
+// salvar a cor e gerar o card
+const formCriarCor = document.getElementById('formCriarCor');
+if (formCriarCor) {
+    formCriarCor.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const nome = document.getElementById('nomeCor').value;
+        const hex = document.getElementById('hexCor').value;
+        const rgb = document.getElementById('rgbCor').value;
+
+        // função que cria o card visualmente
+        adicionarCardNaTela(nome, hex, rgb);
+
+        // Limpa o formulário e fecha
+        formCriarCor.reset();
+        fecharModalCriar();
+    });
+}
+
+function adicionarCardNaTela(nome, hex, rgb) {
+    const containerPai = document.getElementById('Dmeio');
+
+    const novoCard = document.createElement('div');
+    novoCard.className = 'card-container';
+
+    // Pegamos a data atual formatada
+    const dataAtual = new Date().toLocaleDateString('pt-BR');
+    const horaAtual = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+
+    novoCard.innerHTML = `
+        <div class="cardD">
+            <div class="userS">
+                <div class="image">
+                    <div style="background-color: ${hex}; width: 90%; height: 60px; border-radius: 50%;"></div>
+                </div>
+                <div class="user-name">Cor ${nome}</div>
+            </div>
+            <div class="tipo-central">TIPO</div>
+            <div class="timestamp">${horaAtual} - ${dataAtual}</div>
+        </div>
+
+        <div class="card-footer-inner">
+            <div class="info-group">
+                <div class="info-item"><span>Nome</span>${nome}</div>
+                <div class="info-item"><span>Código hexadecimal</span>${hex}</div>
+                <div class="info-item"><span>RGB</span>${rgb}</div>
+            </div>
+            <div class="stats-group">
+                <div class="stat-item">
+                    <img class="iconsInt" src="icon/coracao.svg" alt=""><p>0</p>
+                </div>
+                <div class="stat-item">
+                    <img class="iconsInt" src="icon/comentario.svg" alt=""><p>0</p>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // Adiciona no topo da lista
+    containerPai.prepend(novoCard);
+}
+

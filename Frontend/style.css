@@ -130,6 +130,7 @@ body{
     background-color: black;
     font-size: 30px;
     border-bottom: 2px solid white;
+    display: none;
 }
 
 #EMbaixo{
