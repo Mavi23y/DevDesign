@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
-router.post('/', (req, res) => {
-    res.send("Rota funcionando!");
-});
+const userController = require('../controllers/user.controllers');
+
+router.post('/login', userController.login);
 
 module.exports = router;

@@ -1,21 +1,19 @@
-const usuarios = require('../models/usuarios.model');
+const userModel = require('../models/user.models');
 
-const createUsuarios = async (req, res) => {
-  try {
-    
-    const { nome, email, senha } = req.body;
-
-    const usuariosData = {
-      nome,
-      email,
-      senha,
-    };
-
-    const newUsuarios = await usuariosModel.create(usuariosData);
-    
-    res.status(201).json(newUsuarios);
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: 'Erro ao criar usuarios', error: error.message });
-  }
+exports.login = async (req, res) => {
+    const { email, senha } = req.body;
+    try {
+        const usuario = await userModel.fazerLogin(email, senha);
+        if (usuario) {
+            return res.status(200).json({
+                mensagem: "Logado com sucesso!",
+                usuario: usuario
+            });
+        } else {
+            return res.status(401).json({ mensagem: "Email ou senha errados!" });
+        }
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ mensagem: "Erro no servidor ao tentar logar" });
+    }
 };
