@@ -96,24 +96,24 @@
 
                 <div id="Dcima">
                     <div id="Dlogin">
-                           <!--Janela login-->
-             <button id="btnLogin" onclick="abrirModal()">Login</button>
+                    
+                        <!--Janela login-->
+                <button id="btnLogin" onclick="abrirModal()">Login</button>
 
                     <div id="modalLogin" class="fundo-modal">
                     <div class="janela-login">
-                        <span class="fechar" onclick="fecharModal()">&times;</span>
-                        <h2>Login</h2>
-                        <form>
-                        <label>Email</label>
-                        <input type="email" name="email">
                         
-                        <label>Senha</label>
-                        <input type="password" name="senha">
-                        
-                        <div class="botoes">
-                            <button type="submit" class="btn-entrar">Login</button>
-                            <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
-                        </div>
+                        <form id="formLogin">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" name="email" required>
+                            
+                            <label>Senha</label>
+                            <input type="password" id="loginSenha" name="senha" required>
+                            
+                            <div class="botoes">
+                                <button type="submit" class="btn-entrar">Login</button>
+                                <button type="button" class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+                            </div>
                         </form>
                     </div>
                     </div>
