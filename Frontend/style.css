@@ -133,6 +133,22 @@ body{
     display: none;
 }
 
+#EcomTitulo {
+    width: 90%;          
+    height: auto;       
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#EcoTitulo {
+    color: white;
+    font-size: 30px;   
+    white-space: nowrap;
+    margin: 10px 0;
+}
+
 #EMbaixo{
     width:100%;
     height:19%;
